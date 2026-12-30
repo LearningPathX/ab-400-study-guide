@@ -1,0 +1,74 @@
+# AB-400 revision checklist
+
+Check a line when you can solve it using the supplied evidence and explain one plausible mistake.
+
+## 1. Build Microsoft Power Platform solutions (15–20%)
+
+- [ ] [Draw the save boundary](notes/design/draw-the-save-boundary/README.md) — Where should a booking rule run?
+- [ ] [Lab 1.5 Choose the system of record](notes/design/draw-the-save-boundary/README.md#lab-15-choose-the-system-of-record) — Match four needs to a standard Dataverse table, virtual table, elastic table or connector. They are relational approvals with transactions, live external inventory with a supported provider, high-volume partitioned signals with no relational transaction requirement and a remote reserve action.
+- [ ] [Restrict a regional booking desk](notes/design/restrict-a-regional-booking-desk/README.md) — Can a clerk open the app but still lack a booking?
+- [ ] [Lab 1.7 Limit an AI recommendation](notes/design/restrict-a-regional-booking-desk/README.md#lab-17-limit-an-ai-recommendation) — A classifier rates a refund request as likely eligible. The policy requires a signed approval and an amount below 50. An amount of 48 lacks a signature. Decide what may proceed.
+- [ ] [Lab 1.8 Pick a surface](notes/design/restrict-a-regional-booking-desk/README.md#lab-18-pick-a-surface) — Assign a reusable field dial, a developer-owned multipane app and an interactive card inside a supported MCP host. A colleague proposes putting all three into a form web resource. What fits better?
+- [ ] [Lab 1.9 Choose an agent builder](notes/design/restrict-a-regional-booking-desk/README.md#lab-19-choose-an-agent-builder) — One team needs a maker-maintained guided conversation. Another requires a code-controlled evaluation loop and explicit tool orchestration. Assign a starting platform and one shared acceptance test.
+- [ ] [Design a reusable booking operation](notes/design/design-a-reusable-booking-operation/README.md) — What belongs in a shared booking component?
+- [ ] [Lab 1.11 Expose one lookup twice](notes/design/design-a-reusable-booking-operation/README.md#lab-111-expose-one-lookup-twice) — A flow needs a typed flight lookup and a tool-capable agent needs the same read. Describe the two adapters and a shared authorization check.
+- [ ] [Lab 1.13 Separate the conversation from delivery](notes/design/design-a-reusable-booking-operation/README.md#lab-113-separate-the-conversation-from-delivery) — After a clerk selects a destination, an agent must ask for confirmation and a background operation must send a receipt even if chat closes. Where should state live?
+- [ ] [Trace an order across services](notes/design/trace-an-order-across-services/README.md) — Which component can show that an external request finished?
+- [ ] [Lab 1.16 Constrain an agent action](notes/design/trace-an-order-across-services/README.md#lab-116-constrain-an-agent-action) — A support agent must explain a delay and suggest rescheduling. Only staff can commit the change. Specify tools, inputs and the stopping condition.
+- [ ] [Lab 1.17 Locate a missing handoff](notes/design/trace-an-order-across-services/README.md#lab-117-locate-a-missing-handoff) — Of 60 accepted jobs, 54 finished, four remain inside the deadline and two are overdue. Policy pages support above three percent overdue. Compute the rate and choose a diagnostic signal.
+- [ ] [Promote a solution without drift](notes/design/promote-a-solution-without-drift/README.md) — Why does an imported solution still display yesterday's label?
+- [ ] [Lab 1.21 Extend a pipeline approval](notes/design/promote-a-solution-without-drift/README.md#lab-121-extend-a-pipeline-approval) — A validation stage precedes production. Policy requires an external change number and rejects approval for any other artifact. Which state must a pipeline extension check?
+- [ ] [Lab 1.22 Order a Build Tools job](notes/design/promote-a-solution-without-drift/README.md#lab-122-order-a-build-tools-job) — Arrange solution export, dependency checks, versioned artifact storage and target import for a repeatable Power Platform Build Tools job. What should a retry reuse?
+
+## 2. Extend the user experience (25–30%)
+
+- [ ] [Keep the latest form selection](notes/experience/keep-the-latest-form-selection/README.md) — Why does a customer warning show the previous account?
+- [ ] [Lab 2.4 Select a command implementation](notes/experience/keep-the-latest-form-selection/README.md#lab-24-select-a-command-implementation) — A button should appear for one selected draft and must launch a custom JavaScript dialog flow. Divide the work between Power Fx, JavaScript and the server.
+- [ ] [Lab 2.5 Handle a cancelled dialog](notes/experience/keep-the-latest-form-selection/README.md#lab-25-handle-a-cancelled-dialog) — An operator opens a confirmation dialog and cancels. A previous success notification remains on the form. Specify the actions for cancel, rejection and success.
+- [ ] [Follow a PCF value through its lifecycle](notes/experience/follow-a-pcf-value-through-its-lifecycle/README.md) — Why does a field keep sending its own value back to the host?
+- [ ] [Lab 2.9 Find a missing deployed control](notes/experience/follow-a-pcf-value-through-its-lifecycle/README.md#lab-29-find-a-missing-deployed-control) — A maker can select a control in development. The imported solution contains the form but the target has no matching control version. What evidence should accompany the fix?
+- [ ] [Lab 2.10 Plan a device fallback](notes/experience/follow-a-pcf-value-through-its-lifecycle/README.md#lab-210-plan-a-device-fallback) — A control captures an image, looks up a related asset and reads its record. Camera access is unavailable on one supported host. Assign device, utility and Web API duties and a fallback.
+- [ ] [Read the right Dataverse contract](notes/experience/read-the-right-dataverse-contract/README.md) — Why can a code app display a connection yet fail to list records?
+- [ ] [Lab 2.14 Choose an action or function](notes/experience/read-the-right-dataverse-contract/README.md#lab-214-choose-an-action-or-function) — A service offers a pure seating estimate and a reservation that changes stock. Choose a Dataverse operation for each and specify how to test the distinction.
+- [ ] [Wire a code app to a workflow](notes/experience/wire-a-code-app-to-a-workflow/README.md) — What should move with the application when it changes environments?
+- [ ] [Lab 2.16 Keep an agent reply in scope](notes/experience/wire-a-code-app-to-a-workflow/README.md#lab-216-keep-an-agent-reply-in-scope) — A connected Copilot Studio agent says a delivery arrived, but the lookup for this booking is still pending. What belongs in the agent binding and what may the app display?
+- [ ] [Locate the first failed browser step](notes/experience/locate-the-first-failed-browser-step/README.md) — Does a blank chart prove that the user lacks Dataverse access?
+- [ ] [Lab 2.19 Add a useful trace](notes/experience/locate-the-first-failed-browser-step/README.md#lab-219-add-a-useful-trace) — A chart fails intermittently after a release. Pick four Application Insights fields to correlate failures and one value to omit.
+- [ ] [Lab 2.20 Separate sharing from deployment](notes/experience/locate-the-first-failed-browser-step/README.md#lab-220-separate-sharing-from-deployment) — The intended package is deployed. The maker can open it, but a pilot user cannot launch it. What must the release owner verify before expanding the pilot?
+- [ ] [Lab 2.22 Measure a round trip reduction](notes/experience/locate-the-first-failed-browser-step/README.md#lab-222-measure-a-round-trip-reduction) — A screen performs one list call and 24 serial detail calls of 80 ms each. Two projected calls of 150 ms each can return the same data. Estimate savings on the detail portion alone and give a correctness check.
+
+## 3. Extend Microsoft Power Platform (35–40%)
+
+- [ ] [Reconstruct a partial update](notes/platform/reconstruct-a-partial-update/README.md) — How can a plug-in compare two dates when an update sends only one?
+- [ ] [Lab 3.5 Read a related record once](notes/platform/reconstruct-a-partial-update/README.md#lab-35-read-a-related-record-once) — The rule also needs the capacity of the referenced room. The input contains only its ID. Which service, identity and columns should the plug-in use?
+- [ ] [Lab 3.6 Remove a recursive write](notes/platform/reconstruct-a-partial-update/README.md#lab-36-remove-a-recursive-write) — A synchronous PreOperation step retrieves every column and calls Update on its own row to trim a label. What two changes reduce work and which regression test matters?
+- [ ] [Lab 3.8 Audit the registration](notes/platform/reconstruct-a-partial-update/README.md#lab-38-audit-the-registration) — An assembly exists in Test but no handler runs for an API update. The registration list shows only a Create step. Specify the missing artifacts.
+- [ ] [Give a custom API a precise outcome](notes/platform/give-a-custom-api-a-precise-outcome/README.md) — Can callers distinguish a rejected request from a completed reservation?
+- [ ] [Lab 3.10 Announce a completed transition](notes/platform/give-a-custom-api-a-precise-outcome/README.md#lab-310-announce-a-completed-transition) — Consumers need a signal only when a hold actually becomes Reserved. Would you emit it on a button click, a pending request or a confirmed transition? Describe the subscription contract.
+- [ ] [Lab 3.11 Replace a stored service secret](notes/platform/give-a-custom-api-a-precise-outcome/README.md#lab-311-replace-a-stored-service-secret) — A plug-in must read one Azure resource. The assembly contains a copied credential. Design the replacement and a negative test.
+- [ ] [Identify the caller behind a data request](notes/platform/identify-the-caller-behind-a-data-request/README.md) — Where should a failed API call be investigated?
+- [ ] [Lab 3.18 Normalize two SDK results](notes/platform/identify-the-caller-behind-a-data-request/README.md#lab-318-normalize-two-sdk-results) — A .NET client supplies an entity with an ID and selected attributes. A Python SDK adapter supplies a mapping with the ID and absent optional phone. Both must produce the same review row. Design a contract test.
+- [ ] [Retry only the unfinished work](notes/platform/retry-only-the-unfinished-work/README.md) — Should an importer repeat an entire batch after a timeout?
+- [ ] [Lab 3.17 Read a background receipt](notes/platform/retry-only-the-unfinished-work/README.md#lab-317-read-a-background-receipt) — A supported background operation in a preview-enabled test environment returns 202, operation ID O9 and a status location. The first poll says Running. What should the UI persist and when may it display a result?
+- [ ] [Move a long job out of the request](notes/platform/move-a-long-job-out-of-the-request/README.md) — What keeps a slow conversion from holding a form open?
+- [ ] [Lab 3.21 Authorize the worker](notes/platform/move-a-long-job-out-of-the-request/README.md#lab-321-authorize-the-worker) — An Azure Function can read its queue but receives a Dataverse permission error. Describe the identity path and how to avoid giving it administrative rights.
+- [ ] [Keep a failed flow visible](notes/platform/keep-a-failed-flow-visible/README.md) — Which flow run needs intervention?
+- [ ] [Lab 3.25 Define a reusable child flow](notes/platform/keep-a-failed-flow-visible/README.md#lab-325-define-a-reusable-child-flow) — Two parent flows each normalize a location and need a reason when the input fails. Specify how the child is packaged and called.
+- [ ] [Lab 3.26 Replace a departed maker](notes/platform/keep-a-failed-flow-visible/README.md#lab-326-replace-a-departed-maker) — The Dataverse connector in a scheduled flow uses a former maker's identity. Which replacement survives staff turnover and which two tests prove its scope?
+- [ ] [Route a request between agents](notes/platform/route-a-request-between-agents/README.md) — When should a Foundry agent call a tool instead of another agent?
+- [ ] [Check the evidence behind an agent reply](notes/platform/check-the-evidence-behind-an-agent-reply/README.md) — What makes a business answer trustworthy?
+- [ ] [Lab 3.30 Isolate two client conversations](notes/platform/check-the-evidence-behind-an-agent-reply/README.md#lab-330-isolate-two-client-conversations) — An authenticated client consumes a published Copilot Studio agent through the supported client library. User A signs out, then B signs in. Which client state can be reused?
+
+## 4. Develop integrations (10–15%)
+
+- [ ] [Choose a listener for a committed event](notes/integration/choose-a-listener-for-a-committed-event/README.md) — Which endpoint suits a worker that may be offline?
+- [ ] [Lab 4.1 Avoid publishing twice](notes/integration/choose-a-listener-for-a-committed-event/README.md#lab-41-avoid-publishing-twice) — A plug-in already decides whether an event qualifies. The same destination also has an unconditional registration step. Describe the explicit publishing path and the duplicate risk.
+- [ ] [Resume a sync without losing a change](notes/integration/resume-a-sync-without-losing-a-change/README.md) — When may an importer save its new change token?
+- [ ] [Lab 4.7 Specify an upsert](notes/integration/resume-a-sync-without-losing-a-change/README.md#lab-47-specify-an-upsert) — The active alternate key is venue and ticket number. North 17 exists and East 17 does not. Describe two UpsertRequest targets and predict their outcomes.
+- [ ] [Review a connector contract](notes/integration/review-a-connector-contract/README.md) — Does an imported OpenAPI document prove a connector can call the service?
+- [ ] [Lab 4.9 Add a routing policy](notes/integration/review-a-connector-contract/README.md#lab-49-add-a-routing-policy) — The backend expects a fixed version header for one operation. The contract already represents the response correctly. Where would you set that header and how would you detect unintended changes?
+- [ ] [Adapt an Azure Function response](notes/integration/adapt-an-azure-function-response/README.md) — What should a flow maker receive from a connector?
+- [ ] [Lab 4.13 Make a selector readable](notes/integration/adapt-an-azure-function-response/README.md#lab-413-make-a-selector-readable) — Makers currently see raw codes. An authorized ListHalls operation returns an array of records with id and name. What OpenAPI extension and mapping would improve the input?
+- [ ] [Lab 4.14 Flatten a reply without hiding failure](notes/integration/adapt-an-azure-function-response/README.md#lab-414-flatten-a-reply-without-hiding-failure) — A success contains `{"capacity":{"free":0}}`. A second call returns 503. Describe a custom code path that forwards the call once and transforms only the successful response.
+
+- [ ] [The last two headsets](cases/last-two-headsets/README.md) — Reconcile deliveries, approval, receipt and remaining stock.
